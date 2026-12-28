@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .main {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: gray;
+            width: 50vw;
+            /* display: flex; */
+            margin: 10px auto;
+            padding: 10px;
+        }
+
+        .todo * {
+            /* margin: 5px 11px; */
+        }
+
+        button {
+            margin: 3px;
+            padding: 3px 6px;
+            border-radius: 3px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main">
+
+        <h3>ToDo items: </h3>
+        <div class="todo">
+            <!-- entries in class item -->
+            <!-- <input type="checkbox" name="item" id="item">
+            <label for="item">hyyyy</label> -->
+        </div>
+        <button class="add">Add</button>
+        <button class="clear">Clear ToDo</button>
+    </div>
+
+
+    <script>
+
+        // const todoItems = document.querySelector(".todoItems")
+        const todo = document.querySelector(".todo")
+        const add = document.querySelector(".add")
+        const clear = document.querySelector(".clear")
+
+        for (let i = 1; i <= localStorage.length; i++) {
+            todo.insertAdjacentHTML('beforeend', `<input type="checkbox" name="item" id="item">
+                <label for="item">${localStorage.getItem(i)}</label><br>`)
+
+        }
+
+        add.addEventListener('click', () => {
+            let entry = prompt("Enter task")
+            todo.insertAdjacentHTML('beforeend', `<input type="checkbox" name="item" id="item">
+                <label for="item">${entry}</label><br>`)
+            localStorage.setItem(todo.childElementCount / 3, entry)
+            console.log('done');
+        })
+
+        clear.addEventListener('click', () => {
+            if (confirm("are you sure?") == true) {
+                todo.innerHTML = ''
+                localStorage.clear()
+                console.log('done');
+            }
+        })
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM in js</title>
+</head>
+<body>
+    <div class="container">
+        <div class="box">Hey this is a box</div>
+        <div class="box2">Yes, another box, we're studying DOM and BOM</div>
+
+        <p>DOM - DOM (Document Oriented Model) is logging the website as an HTML so that it can be documented <br>
+        dom represents the webpage in a logical tree, and it is used for selection/target of an element</p>
+        <p>BOM - BOM (Browser Oriented Model) is the additional resources shared by the browser (host env) to work with everything except the document itself. <br>functions like confirm, prompt and alert are also the part of BOM.</p>
+    </div>
+
+    <script>
+        document.title = "ME is YU, YOU are HU"
+
+        console.log(document.title)
+        console.log(window, "\n window is the root of document and everything init")
+        window.document.body.style.color = 'yellow'
+        document.body.style.backgroundColor = 'blue'
+        document.body.style.fontSize = 28
+
+        // + THE USE OF $0
+    </script>
+</body>
+</html>

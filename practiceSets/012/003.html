@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // Write a Javosaipt function which rasolves a
+        // Promise after n seconds.The function takes n
+        // as the parameter.Use an, IIFE to execute the functions with 
+        // differend values of n
+
+        let n = parseInt(prompt("Enter a number"))
+
+        let prom = new Promise((resolve, reject) => {
+            if (isNaN(n)) {
+                reject("Naah invalid input")
+            }
+            else {
+                setInterval(() => {
+                    resolve("yooooo, resolved")
+                    console.log(n);
+                }, n * 1000);
+            }
+        });
+
+        (async function (){
+            prom.then(a =>{
+                console.log(a);
+            }).catch(err =>{
+                console.log(err);
+            })
+        })()
+
+
+    </script>
+</body>
+
+</html>

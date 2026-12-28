@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Some Advanced concepts </title>
+</head>
+
+<body>
+    <ol>
+        <li>IIFE - immediately invoked function expression</li>
+        <li>destructuring</li>
+        <li>spread - like package unpacking operator</li>
+        <li>scopes in JS</li>
+        <li>hoisting of variable</li>
+    </ol>
+
+    <script>
+        // console.log('yoo');
+
+        async function sleep() {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(45)
+                }, 1500);
+            })
+        }
+
+        // IIFE
+        // when we use async await, instead of creating an async function [main] outside await then calling that, we can just use - 
+        (async function main() {
+            let a = await sleep()
+            let b = await sleep()
+
+            console.log(a);
+            console.log(b);
+        })()
+
+        // DESTRUCTURING
+        // let x, y = [5, 12] // x=undefined, y=[5,12]
+        // let [x,y] = [5,12] // works good
+        // let [x,y] = [5,12, 7, 6, 2] // 7,6,2 no assigned at all
+
+        //so we use destructuring [...]
+        let [x, y, ...z] = [5, 12, 7, 6, 2]
+        console.log(x, y, z); // 5, 12, [7, 6, 2]
+
+
+        // SPREAD concept
+        // its like the package unpacking operator
+        let obj = {
+            p: 1,
+            q: 2
+        }
+        let { p, q } = obj // unpacks p and q from our object
+        console.log(p, q);
+
+        // more examples
+        let arr = ['a', 's', 'd', 'f', 'g', 'h']
+        let obj2 = { ...arr }
+        console.log(obj2);
+
+        const nums = [1, 5, 7]
+        const sum = (a, b, c) => {
+            return a + b + c
+        }
+        console.log(sum(...nums)); //unpacks it
+
+
+        // SCOPES
+        // scopes are like access modifiers -
+        // block: in a particular block (variables defined using `let` and `const` stay here)
+        // function: like parameters, they only work inside a func
+        // global: self-explanitory, but if we overwrite it inside a block, the global value will also update
+
+
+        // HOISTING
+        // [for var only, not let and const]
+        // if we define a var later in the BLOCK (yes, important), if we call it before the definition inside that block,
+        // we won't get an error since it would be hoisted
+        // the value will be undefined though
+
+        {
+            console.log(a1); 
+            // returns undefined
+
+            //other  code
+
+            var a1 = 66;
+            
+        }
+// console.log(a1); // 66 here
+
+
+
+
+    </script>
+</body>
+
+</html>

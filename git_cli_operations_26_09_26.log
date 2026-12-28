@@ -1,0 +1,88 @@
+    1  git clone https://github.com/<your-username>/Season-of-XoR.git
+    2  cd Season-of-XoR
+    3  git clone https://github.com/<your-username>/Season-of-XoR.git
+    4  cd Season-of-XoR
+    5  git clone https://github.com/vedansh-peepre/Season-of-XoR.git
+    6  cd Season-of-XoR
+    7  git checkout -b week1-submission
+    8  exit
+    9  cd C:\Users\Hp\Jupyter notebook
+   10  cd 
+   11  ls
+   12  cd 'Jupyter Notebook'
+   13  jupyter notebook
+   14  source 'C:\Users\Hp\anaconda3\Scripts\activate'
+   15  jupyter notebook
+   16  exit
+   17  git config --list
+   18  exit
+   19  git clone https://github.com/vedansh-peepre/plant-08-clone.git
+   20  git config list
+   21  git remote add upstream https://github.com/patelvaishnavi877-source/plant-08.git
+   22  cd plant-08-clone/
+   23  git remote add upstream https://github.com/patelvaishnavi877-source/plant-08.git
+   24  git remote -v
+   25  git fetch upstream
+   26  git checkout main
+   27  git merge upstream/main
+   28  git branch
+   29  git branch -a
+   30  git branch -r
+   31  git checkout -b new-data
+   32  git status
+   33  git add guide-data.js
+   34  git status
+   35  git commit -m "added data for all 20 plants"
+   36  git push origin new-data
+   37  history > git_cli_operations.log
+   38  script git_cli_operations(output).log
+   39  script git_cli_operations_output.log
+   40  script full_session log
+   41  mv git_cli_operations.log ../
+   42  git status
+   43  git restore git_cli_operations.log 
+   44  git remove git_cli_operations.log
+   45  git rm git_cli_operations.log 
+   46  EXIT
+   47  exit
+   48  pwd
+   49  clear
+   50  exit
+
+
+
+
+   # -- SWD COMMITS START HERE
+   57  git config
+   58  git config list
+   59  git checkout -b till-project-1
+   60  git branch list
+   62  list
+   63  git branch --list
+   64  git branch -d list
+   65  git branch --lsit
+   66  git branch --list
+   67  git status
+   68  cd ../../
+   69  git status
+   70  git fetch
+   71  git pull origin main
+   72  git add .
+   73  git status
+   74  git commit -m "Completed html and css, and committing till project1 the netflix clone"
+   75  git push
+   76  git push origin till-project-1 
+   77  git status
+   81  git checkout main
+   82  git status
+   83  git branch -a
+   84  git checkout till-project-1 
+   85  git merge main
+   86  git pull
+   87  git checkout main
+   88  git merge till-project-1 
+   89  git status
+   90  git pull
+   91  git status
+   92  history
+   93  history>git_cli_operations_26_09_26.log

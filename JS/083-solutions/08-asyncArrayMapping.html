@@ -1,0 +1,49 @@
+<!-- Write an asynchronous function that takes an array of numbers and returns a new array of Promises where each number is multiplied by 2 after a delay of 500 milliseconds. -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+
+    <script>
+
+        let arr = [1, 4, 3, 12, 5, 6, 17]
+
+        let multiply = async (e) => {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(e*2)
+                }, 1500);
+            })
+        }
+
+        let wrapper = async (a) => {
+            
+            newArr = []
+            for (let i=0; i<a.length; i++){
+                let val = await multiply(a[i])
+                newArr.push(val)
+                console.log(newArr);
+            }
+            return newArr
+
+        }
+
+        (async () => {
+            console.log(arr);
+            
+            let result = await wrapper(arr)
+            
+        })()
+
+    </script>
+</body>
+
+</html>

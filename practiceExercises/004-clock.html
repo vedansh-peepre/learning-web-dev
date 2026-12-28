@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        .clock {
+            font-size: 57px;
+            background-color: gray;
+            font-family: "Bitcount Single", 'Courier New', Courier, monospace;
+            height: 200px;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            /* text-align: center; */
+            border-radius: 10px;
+            border: 3px solid black;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Create a Digital seconds clock using Settnteni and Date olyect in Javascript The Dategte sljed can be lised to get
+    the date time, hours and seconds which
+    can the be ridated using set Interval Try to key the UI good looking. -->
+
+    <div class="clock">
+
+    </div>
+    <script>
+        // Sun Nov 22 2026 20: 24: 40 GMT +0530(India Standard Time)
+        const clock = document.querySelector('.clock')
+
+        setInterval(() => {
+            time = Date().slice(16, 24)
+            clock.innerHTML = time
+        }, 1000);
+    </script>
+</body>
+
+</html>

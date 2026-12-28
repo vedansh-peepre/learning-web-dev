@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 13</title>
+
+    <style>
+        * {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .cardd {
+            margin: 10px;
+            padding: 10px;
+            height: 150px;
+            background-color: rgb(35, 35, 35);
+            display: flex;
+            /* justify-content: space-around; */
+        }
+
+        .tbnn {
+            /* position:relative; */
+            /* margin-left: 0; */
+            display: flex;
+            position: relative;
+        }
+
+        .detailss {
+            color: white;
+            margin: 10px;
+            margin-top: 0;
+        }
+
+        .detailss p{
+            color: rgb(187, 187, 187);
+        }
+
+        .tstampp {
+            font-weight: bold;
+            font-size: 12px;
+            padding: 5px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <button class="create">Create Card</button>
+
+
+    <div class="cardd">
+        <div class="tbnn">
+            <img src="toji01.png" height="100%" alt="">
+            <div class="tstampp">31:10</div>
+        </div>
+
+        <div class="detailss">
+            <h3>This is the title</h3>
+            <p>channel -- viwes -- time</p>
+        </div>
+    </div>
+    <script src="073-script.js"></script>
+</body>
+
+</html>

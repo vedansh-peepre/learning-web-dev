@@ -1,0 +1,5 @@
+THINGS I LEARNED DURING MAKING NETFLIX CLONE
+
+* don't define height or width via px, use viewport values or just based on the content (and get the effect using margin and padding)
+* define color, font and max-width values using css variables
+*

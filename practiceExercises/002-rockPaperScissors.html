@@ -1,0 +1,50 @@
+<!-- Use Javascript to create a game of Snake
+Water & Gun. The game should ask you
+to enter 5 w or G. The lomputer Shauld be wable to randanly generate 5, W or and declae Win or loss sising alet
+Use confirm and prompt whererer reqiürtd -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        const cchoice = ['R', 'P', 'S'][Math.floor(Math.random() * 3)]
+        const uchoice = prompt("Welcome to rock paper scissors! enter your choice - R / P / S").toUpperCase()
+
+        if (uchoice != 'R' && uchoice != 'P' && uchoice != 'S') {
+            alert("Please enter a valid input")
+        }
+        else {
+
+            let winner;
+            if (uchoice == 'R') {
+                if (cchoice == 'R') { winner = null }
+                else if (cchoice == 'P') { winner = 'computer' }
+                else if (cchoice == 'S') { winner = 'human' }
+            }
+            else if (uchoice == 'P') {
+                if (cchoice == 'R') { winner = 'human' }
+                else if (cchoice == 'P') { winner = null }
+                else if (cchoice == 'S') { winner = 'computer' }
+            }
+            else if (uchoice == 'S') {
+                if (cchoice == 'R') { winner = 'computer' }
+                else if (cchoice == 'P') { winner = 'human' }
+                else if (cchoice == 'S') { winner = null }
+            }
+            
+            if (winner == null) { alert("Game tie!") }
+            else { alert(`Computer choice: ${cchoice}, The winner is ${winner}!!`) }
+
+        }
+
+    </script>
+</body>
+
+</html>

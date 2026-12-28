@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            text-align: center;
+        }
+        .clock {
+            font-size: 57px;
+            background-color: rgb(189, 188, 188);
+            font-family: "Bitcount Single", 'Courier New', Courier, monospace;
+            height: 200px;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            /* text-align: center; */
+            border-radius: 10px;
+            border: 3px solid black;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock"></div>
+    <div id="alarm">
+        <select name="hour" id="hour"></select>
+        <select name="minute" id="minute"></select>
+        <select name="second" id="second"></select>
+        <select name="ampm" id="ampm">
+            <option value="am">AM</option>
+            <option value="pm">PM</option>
+        </select>
+    </div>
+    <button class="startstop"></button>
+
+
+    <script>
+        const clock = document.querySelector('.clock')
+        var alarmStatus = false
+        var alarmElement
+        var timeVal
+        const sound = new Audio("alarm.mp3")
+        const set = document.querySelector(".startstop")
+        set.textContent = "Set alarm"
+        sound.loop = true
+
+        
+        function time(){
+            var now = new Date()
+            timeVal = now.toLocaleTimeString()
+
+            
+            clock.innerHTML = (timeVal.length=10 ? "0"+timeVal : timeVal) //inline if else
+            if (clock.innerHTML === alarmElement){
+                sound.play().catch(err => { console.log('problem with playback: ', err) })
+            }
+            setInterval(time, 1000)
+        }
+        time()
+
+        //populating the dropdowns
+        function addDropDowns(id, num){
+            let select = id
+            for (let i = 0; i <= num; i++) {
+                
+                select.options[select.options.length] = new Option( i<10 ? '0'+i : i)
+                
+            }
+        }
+        addDropDowns(hour, 12)
+        addDropDowns(minute, 59)
+        addDropDowns(second, 59)
+        
+        //alarm setting and firing
+
+        set.onclick = ()=>{
+            if (alarmStatus === false){
+                hour.disabled = true
+                minute.disabled = true
+                second.disabled = true
+                ampm.disabled = true
+
+                alarmStatus = true
+                set.textContent = "Clear Alarm"
+                alarmElement = hour.value + ":" + minute.value + ":" + second.value + " " + ampm.value
+            }
+            else{
+                hour.disabled = false
+                minute.disabled = false
+                second.disabled = false
+                ampm.disabled = false
+
+                alarmStatus = false
+                sound.pause()
+                set.textContent = "Set alarm"
+            }
+        }
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

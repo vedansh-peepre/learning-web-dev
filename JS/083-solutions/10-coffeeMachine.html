@@ -1,0 +1,109 @@
+<!-- In your coffee shop application, you need to simulate the process of brewing coffee asynchronously. Write an async function named brewCoffee that takes the type of coffee and returns a promise. The promise should resolve with a message indicating that the coffee is ready after a random delay. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            text-align: center;
+            font-size: 45px;
+        }
+        .selector{
+            width: 60%;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+            border: 1.5px solid black;
+        }
+
+        .box{
+            margin: 5px;
+            padding: 5px;
+            border: 1.5px solid black;
+            border-radius: 5px;
+            width: 300px;
+            cursor: pointer;
+        }
+
+        .box:hover{
+            padding: 15px ;
+            
+            transition: all 0.5s ease-in-out;
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <p>Please select your coffee:</p>
+    <div class="selector">
+        <div class="box" id="Espresso">Espresso</div>
+        <div class="box" id="Matcha">Matcha</div>
+        <div class="box" id="Cappuchino">Cappuchino</div>
+        <div class="box" id="black">Neat black- no sugar, 18g beans</div>
+        <div class="box" id="Assamese">Assamese delight</div>
+    </div>
+    (open inspect tab - console)
+
+    
+    
+    
+    <script>
+        const espresso = document.getElementById("Espresso")
+        const matcha = document.getElementById("Matcha")
+        const cappuchino = document.getElementById("Cappuchino")
+        const black = document.getElementById("black")
+        const assamese = document.getElementById("Assamese")
+
+        
+        const brewCoffee = async (msg) => {
+            return new Promise((resolve, reject) => {
+                let delay = Math.ceil(Math.random() * 5) // 1-5sec
+                // console.log(delay);
+                
+                setTimeout(() => {
+                    resolve(console.log(msg))
+                }, delay*1000);
+            })
+            
+        }
+        const coffeeMachine = async (ctype) => {
+            var dialogues = ['extracting coffee syrup...',
+                'preparing milk...',
+                'adding coffee...',
+                `your ${ctype} prepared, enjoy!`
+            ]
+            
+            for(let i=0; i<dialogues.length; i++){
+                await brewCoffee(dialogues[i])
+            }
+        }
+
+        (async () => {
+            // await coffeeMachine('espreso')
+            // espresso.onclick = await coffeeMachine('espresso')
+
+            espresso.addEventListener('click', () =>{coffeeMachine('espresso')})
+            matcha.addEventListener('click', () =>{coffeeMachine('matcha')})
+            cappuchino.addEventListener('click', () =>{coffeeMachine('cappuchino')})
+            black.addEventListener('click', () =>{coffeeMachine('black')})
+            assamese.addEventListener('click', () =>{coffeeMachine('assamese')})
+            
+            // matcha.onclick = await coffeeMachine('matcha')
+            // cappuchino.onclick = await coffeeMachine('cappuchino')
+            // black.onclick = await coffeeMachine('black')
+            // assamese.onclick = await coffeeMachine('assamese')
+
+        })()
+        
+        
+        
+        
+    </script>
+</body>
+</html>

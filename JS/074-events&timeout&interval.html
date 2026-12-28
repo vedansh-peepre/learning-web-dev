@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events, timeout and stuff</title>
+    <style>
+        .container {
+            align-self: center;
+            margin: 16px;
+            padding: 16px;
+            border: 2px solid black;
+            background-color: burlywood;
+
+        }
+
+        .childContainer {
+            margin: 16px;
+            padding: 16px;
+            border: 2px solid black;
+            background-color: yellow;
+        }
+
+        .child {
+            margin: 16px;
+            padding: 16px;
+            border: 2px solid black;
+            text-align: center;
+            background-color: palegoldenrod;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">Events, event bubbling, setTimeout, setInterval</h1>
+    <div class="container">
+        <div class="childContainer">
+            <div class="child">
+                Hey I am him. (changing fonts give me aura)
+            </div>
+        </div>
+    </div>
+
+    <button class="btn">Change color</button>
+
+
+    <script>
+        const getRandomColor = () => {
+            val1 = Math.floor(0 + (Math.random()) * 256)
+            val2 = Math.floor(0 + (Math.random()) * 256)
+            val3 = Math.floor(0 + (Math.random()) * 256)
+            return `rgb(${val1}, ${val2}, ${val3})`
+        } //imported from exercise 12
+
+
+        btn = document.querySelector('.btn')
+
+        // when event 'click' happend, the following function takes place
+        btn.addEventListener('click', () => {
+            document.querySelector(".childContainer").style.backgroundColor = getRandomColor()
+        })
+
+        //doubleclick
+        btn.addEventListener('dblclick', () => {
+            document.querySelector("body").style.backgroundColor = 'paleturquoise'
+        })
+
+
+        //rightclick
+        btn.addEventListener('contextmenu', () => {
+            alert("Heckkingu wo yamero")
+        })
+
+        btn.onclick = () => {
+            btn.style.backgroundColor = 'red'
+        } // works same as the event-listener
+
+        // =====================================================================
+
+        // EVENT BUBBLING
+        // when firing an event results in firing event of the parent element[s]
+
+        document.querySelector('.container').addEventListener('click', (e) => {
+            e.stopPropagation() // added later
+            alert('container was touched')
+        })
+        document.querySelector('.childContainer').addEventListener('click', (e) => {
+            e.stopPropagation() // added later
+            alert('child container was touched')
+        })
+        document.querySelector('.child').addEventListener('click', (e) => {
+            e.stopPropagation() // added later
+            alert('child was touched')
+        }) // clicking child results in getting 3 alerts
+        // but it can be prevented my using one prop -- stopPropagation
+
+        // =====================================================================
+
+        // SET INTERVAL AND TIMEOUT
+
+        fonts = ['Courier New', 'Courier', 'monospace', 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'Franklin Gothic Medium', 'Arial Narrow', 'Georgia', 'Times New Roman', 'Times']
+        function newFont() {
+            return fonts[Math.floor(Math.random() * fonts.length)]
+        }
+        // bg = ['toji01.png', 'toji02.png', 'toji03.jpg', 'toji04.png', 'toji05.jpg', 'toji06.jpg', 'toji07.jpg']
+        // function newBg() {
+        //     return bg[Math.floor(Math.random() * bg.length)]
+        // } --- will do this later
+        let timerId = setInterval(() => {
+            document.querySelector('.child').style.fontFamily = newFont()
+            // console.log(document.querySelector('.child').style.fontFamily = newFont())
+            // document.querySelector('.child').style.Background = newBg()
+        }, 1000); // 1000 means 1sec
+        console.log(timerId) //returned 1 this time
+        // clearInterval(1)
+        
+        let timerId2 = setTimeout(() => {
+            document.querySelector('#heading').style.fontFamily = 'Impact'
+        }, 3000); // happens only once, after the defined timeperiod
+        console.log(timerId2) //returned 2 this time
+        clearInterval(2) // stops it from happening
+
+
+    </script>
+</body>
+
+</html>

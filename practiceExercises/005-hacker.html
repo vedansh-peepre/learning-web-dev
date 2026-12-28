@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .terminal{
+            background-color: black;
+            color: lime;
+            font-family: monospace;
+            font-size: 18px;
+            width: 500px;
+            height: 250px;
+            margin: auto;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="terminal"></div>
+    <script>
+
+const terminal = document.querySelector(".terminal")
+        const msg = [
+            ">>> Initializing hacking program...",
+            ">>> Finding Ashish's username...",
+            ">>> Found `ashishhhh017`.",
+            ">>> Connecting facebook...",
+            ">>> Access granted.",
+            ">>> Exporting chats...",
+            ">>> Done.",
+            ">>> Cleaning up..."
+        ]
+        async function hecking(item) {
+            const delay = 1 + Math.random()*4 //number bw 1 and 4.99
+            
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(terminal.insertAdjacentHTML('beforeend', `<div>${item}</div>`))
+                }, delay*1000);
+
+                console.log(delay);
+            })
+        }
+
+        (async function(){
+            for(const elem of msg){
+                await hecking(elem)
+            }
+            
+        })()
+
+
+
+
+
+    </script>
+</body>
+
+</html>
