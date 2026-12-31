@@ -30,7 +30,7 @@ var playTwo = document.querySelector(".playTwo")
 // returns an array of song names
 async function getSongs(subfolder = "") {
     // fetching from local server
-    let s = await fetch(`http://127.0.0.1:5500/songs/${subfolder}`)
+    let s = await fetch(`songs/${subfolder}`)
     // console.log('done');
 
     let response = await s.text()
@@ -65,7 +65,7 @@ const playSong = (track, paused = false) => {
     // update the info in progress bar
     playOne.innerHTML =
         `
-    <div><img src="http://127.0.0.1:5500/songs/${track.split("/")[0]}/cover.jpg" alt="" width="50px"></div>
+    <div><img src="songs/${track.split("/")[0]}/cover.jpg" alt="" width="50px"></div>
     <div class="songInfo flex column">
         <span id="songName">${track.split("/")[1].split(".")[0]}</span>
         <span id="songArtist">vedansh</span>
@@ -127,7 +127,7 @@ let songLibraryPopulating = (songArr, songDir) => {
 let cardsContainer = document.querySelector(".cardsContainer")
 // dynamically adding libraries from directory
 async function dynamicFolders() {
-    let a = await fetch("http://127.0.0.1:5500/songs/")
+    let a = await fetch("songs/")
     let response = await a.text()
 
     let div = document.createElement('div')
@@ -140,7 +140,7 @@ async function dynamicFolders() {
     // console.log(folders);
 
     for (let i = 0; i < folders.length; i++) {
-        let b = await fetch(`http://127.0.0.1:5500/songs/${folders[i]}/info.json`)
+        let b = await fetch(`songs/${folders[i]}/info.json`)
         let json = await b.json();
         // console.log(json);
 
@@ -150,7 +150,7 @@ async function dynamicFolders() {
                 <path d="M9 6.5v11l9-5.5z" fill="black" />
             </svg>
 
-            <img src="http://127.0.0.1:5500/songs/${folders[i]}/cover.jpg" alt="">
+            <img src="songs/${folders[i]}/cover.jpg" alt="">
             <h3>${json.title}</h3>
             <p>${json.description}</p>
         </div>`
