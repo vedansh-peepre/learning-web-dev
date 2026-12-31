@@ -21,9 +21,9 @@
         }
 
         body{
-            background-color: rgb(207, 207, 207);
+            /* background-color: rgb(207, 207, 207); */
         }
-
+        
         h2{
             margin: 1em;
             font-size: 2.2rem;
@@ -38,22 +38,41 @@
             text-decoration-style:dotted;
             text-decoration-thickness: calc(0.06em);
             color: black;
+            
         }
         e:visited{
             color: darkgray;
+        }
+        
+        .crt-scanlines::before {
+            text-shadow: 0 0 6px rgba(51, 255, 51, 0.6);
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.3);
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            /* Allows clicking buttons/text underneath */
+            background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0) 70%,
+            rgba(0, 0, 0, 0.35) 70%);
+            background-size: 100% 3px;
+            /* Adjust 4px to make lines thicker or thinner */
         }
 
     </style>
     
 </head>
 <body>
-    
-    <h2>Have a look at my projects, will ya?</h2>
+    <div class="crt-scanlines">
 
-    <ul>
-        <li><a href="projects/project01(vid53)/index.html" target="_blank">Netflix Clone</a></li>
-        <li><a href="projects/project02(vid84)/index.html" target="_blank">Spotify Clone</a></li>
-    </ul>
-    
+        <h2>Have a look at my projects, will ya?</h2>
+        
+        <ul>
+            <li><a href="projects/project01(vid53)/index.html" target="_blank">Netflix Clone</a></li>
+            <li><a href="projects/project02(vid84)/index.html" target="_blank">Spotify Clone</a></li>
+        </ul>
+        
+    </div>
 </body>
 </html>
