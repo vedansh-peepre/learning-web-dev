@@ -1,0 +1,73 @@
+<!-- You are working on a note-taking app, and you want to implement a function named saveNoteToLocalStorage that takes a note object and saves it to the browser's local storage. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            text-align: center;
+        }
+
+        #noteOut{
+            width: 500px;
+            height: 200px;
+            background-color: gainsboro;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: justify;
+        }
+
+        #noteIn{
+            text-align: left;
+            padding: 3px;
+        }
+        #submit{
+            
+            padding: 3px 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" size="100" name="noteIn" id="noteIn" placeholder="enter your note">
+    <input type="submit" id="submit" value="save">
+
+    <p>NOTE:</p>
+    <div id="noteOut"></div>
+    <button class="clear">clear note</button>
+
+
+    <script>
+        console.log('working');
+        let note = document.querySelector("#noteIn")
+        let sub = document.querySelector("#submit")
+        let noteOut = document.querySelector("#noteOut")
+        let clear = document.querySelector(".clear")
+
+        noteOut.textContent = localStorage.getItem("note")
+
+        sub.onclick = () => {
+            if (note.value == '') {
+                alert("please enter a note")
+            }
+            else {
+                localStorage.setItem("note", note.value)
+                alert("note saved successfully!")
+                noteIn.value = ''
+                noteOut.textContent = localStorage.getItem("note")
+            }
+
+        }
+
+        clear.onclick = () => {
+            localStorage.removeItem("note")
+        }
+
+    </script>
+</body>
+
+</html>

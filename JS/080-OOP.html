@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object oriented programming in JS</title>
+</head>
+<body>
+        
+    <script>
+        // console.log('Lets learn oop');
+
+        let obj = {
+            a: "Vedansh",
+            b: "student"
+        }
+        // console.log(obj); //shows prototype is an object
+
+        // PROTOTYPE - prot is like a parent of obj; it'll inherit properties/functions/data from proto
+        
+        // setting prototype
+        let doubutsu = {eats:true} //means animal in japanese
+        let usagi = {jumps:true} //means rabbit
+        usagi.__proto__ = doubutsu
+        // console.log(doubutsu.eats);
+        // console.log(usagi.jumps);
+        // console.log(usagi.eats); //all true
+        
+        // but this is not all, we'll use classes, since js provides it
+
+        class Animal{
+            constructor(name){ //takes when instance is being created
+                this.name = name // `this` is like `self`
+                console.log('My name is : ', name);
+            }
+
+            eats(){
+                console.log('Khaa raha hu');
+            }
+
+            jumps(){
+                console.log('Kuud raha hu');
+            }
+        }
+
+        class Lion extends Animal{
+            // derived class of animal
+            constructor(name){
+                super(name) // runs the constructer of parent [super] class first
+                console.log('roarr');
+            }
+
+            eats(){
+                console.log('Khaa raha hu roarr');
+                
+            }
+        }
+
+        let a = new Animal("Bhujji")
+        // console.log(a.name)
+        console.log(a);
+        a.eats()
+
+        console.log('');
+        
+        let l = new Lion("Shera")
+        l.eats()
+        console.log(l);
+
+        console.log('');
+
+        console.log(l instanceof Lion);
+        console.log(l instanceof Animal); // will be true as well
+        console.log(a instanceof Animal);
+        console.log(a instanceof Lion); // all true except this
+        
+
+        
+        
+    </script>
+</body>
+</html>

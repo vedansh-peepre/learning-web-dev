@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More DOM functions</title>
+    <style>
+        .temp {
+            background-color: aqua;
+            height: 150px;
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="box">Hey i am a box</div>
+    </div>
+    <div class="notes">
+        <ol>
+            <caption>We have some more type of operations on DOM:</caption>
+            <li>Getting inner/outer text/html of an element or node</li>
+            <li>Insertion or removal of an element [html] wrt an element by defining whether it is beforeend afterend
+                beforebegin afterbegin, and there are append, prepend, before, after, replace</li>
+            <li>set, get, remove, or list attributes of a tag</li>
+            <li>NOTE: DOM may look and feel boring and useless, but it is extremely useful when we want to give
+                information using JS or don't wanna refresh page to add content</li>
+        </ol>
+    </div>
+
+    <div class="temp">Hey iam a temporary box</div>
+
+    <script>
+        // document.style.fontSize = 30
+        // 0.
+        document.querySelector("li").hidden = true //hides the first li
+        //NOTE: THIS IS NOT BEING SEEN IN EFFECT SINCE WE REMOVED IT IN SECTION 3
+
+        // 1.
+        // console.log(document.querySelector('.container').innerHTML)
+        // console.log(document.querySelector('.container').innerText)
+        // console.log(document.querySelector('.notes').innerHTML)
+        // console.log(document.querySelector('.notes').innerText)
+
+        // console.log(document.querySelector('.box').outerHTML) //outer will return the contents inside and the box itself (not actually outside the box ie. the container)
+        // console.log(document.querySelector('.box').outerText)
+
+        // 2.
+        document.querySelector('.container').append("Hey i am appended text") //inserts at the end of the scope
+        // there are also prepend, before, after, replace
+
+        document.querySelector('.container').insertAdjacentText("beforebegin", "Hey i am inserted text") //inserts at a particular place
+        // beforebegin afterbegin beforeend afterend
+        document.querySelector('.container').insertAdjacentHTML("afterbegin", "<div>Hey i am inserted HTML div</div>")
+        // document.querySelector('.container').insertAdjacentHTML("afterbegin", "<div>Hey i am inserted HTML div</div>")
+
+        // 3.
+        document.querySelector('.box').setAttribute("style", "border: 2px solid black;")
+        console.log(document.querySelector('.box').getAttribute("style"))
+        document.querySelector("li").removeAttribute("hidden") //remove the hidden attr we set earlier
+        console.log(document.querySelector('.box').attributes) //displays all the attr
+
+        temp = document.getElementsByClassName("temp")[0]
+        temp.remove()
+
+
+
+
+    </script>
+</body>
+
+</html>

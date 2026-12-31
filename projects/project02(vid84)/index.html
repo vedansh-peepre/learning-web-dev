@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- xmlns="http://www.w3.org/2000/svg" -->
+<!-- Spotify logo Icon by nerdy besky on <a href="https://icon-icons.com/authors/1311-nerdy-besky">Icon-Icons.com</a> -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search for Songs, Artists, Podcasts, Audiobooks | Spotify</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utility.css">
+
+
+</head>
+
+<body>
+
+    <header class="header flex items-center">
+        <div class="navOne">
+            <img class="logo invert" src="logo-01.svg" alt="logo">
+            <!-- navigation buttons added later -->
+        </div>
+
+        <div class="navTwo flex items-center">
+            <img class="home" src="home.svg" alt="">
+            <input class="search" type="search" placeholder="What do you want to listen...">
+        </div>
+
+        <div class="navThree flex items-center">
+            <!-- signed out wali chizen -->
+            <span>
+                <ul class="flex">
+                    <li>Premium</li>
+                    <li>Support</li>
+                    <li>Download</li>
+                </ul>
+            </span>
+            |
+            <span>
+                <button class="btnInstallApp">Install App</button>
+                <button class="btnSignup">Sign up</button>
+                <button class="btnLogin btn">Log in</button>
+            </span>
+        </div>
+
+
+    </header>
+
+    <div class="continer flex justify-center">
+        <div class="left">
+
+            <div class="library">
+                <h3>Your Library</h3>
+                <div class="librarySongs">
+                    <ul class="librarySongsList">
+                    </ul>
+                </div>
+            </div>
+
+            <div class="links">
+                <ul role="list" class="flex">
+                    <li>
+                        <a href="https://www.spotify.com/in-en/legal/" tabindex="0">Legal</a>
+                    </li>
+                    <li>
+                        <a href="https://www.spotify.com/in-en/safetyandprivacy/" tabindex="0">Safety &amp; Privacy
+                            Center</a>
+                    </li>
+                    <li>
+                        <a href="https://www.spotify.com/in-en/legal/privacy-policy/" tabindex="0">Privacy
+                            Policy</a>
+                    </li>
+                    <li>
+                        <a href="https://www.spotify.com/in-en/legal/cookies-policy/" tabindex="0">Cookies</a>
+                    </li>
+                    <li>
+                        <a href="https://www.spotify.com/in-en/legal/privacy-policy/#s3" tabindex="0">About Ads</a>
+                    </li>
+                    <li>
+                        <a href="https://www.spotify.com/in-en/accessibility/" tabindex="0">Accessibility</a>
+                    </li>
+                </ul>
+
+                <a draggable="false" href="https://www.spotify.com/legal/cookies-policy/" target="_blank"
+                    rel="noopener">
+                    <span>Cookies</span>
+                </a>
+
+                <div class="lang">English</div>
+            </div>
+
+        </div>
+
+
+
+
+        <div class="center">
+
+            <div class="cardWrapper">
+
+                <h2>Trending Songs</h2>
+                <div class="cardsContainer"></div>
+                
+            </div>
+
+        </div>
+
+
+
+
+
+        <div class="right"></div>
+    </div>
+
+
+    <div class="playbar">
+        <div class="playOne"></div>
+        <div class="playTwo">
+            <div class="controls">
+                <img id="previous" class="invert" src="prevsong.svg" alt="">
+                <img id="playpause" class="invert" src="play.svg" alt="">
+                <img id="next" class="invert" src="nextsong.svg" alt="">
+            </div>
+
+            <div class="progressbar">
+                
+                <span id="curTime"></span>
+                <div class="seekbar">
+                    <div class="progress"></div>
+                    <div class="circle"></div>
+                </div>
+                <span id="duration"></span>
+            </div>
+        </div>
+        <div class="playThree">
+            <div class="volWrapper">
+                <img src="volume.svg" alt="" width="20px">
+                <input type="range" name="volume" id="volume">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+:root {
+    --bgCol: black;
+    --cardBgCol: #121212;
+    --cardForeCol: #1f1f1f;
+    --spotGreen: #1ED760;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: manrope, sans-serif;
+    font-size: 14px;
+}
+
+body {
+
+    background-color: var(--bgCol);
+    color: white;
+}
+
+/* .container {} */
+
+.header {
+    justify-content: space-between;
+    box-sizing: border-box;
+    /* max-height: 56px; */
+}
+
+.header * {
+    font-weight: bolder;
+    color: rgb(190, 190, 190);
+}
+
+.navTwo {
+    gap: 8px;
+    min-width: 30%;
+}
+
+.search {
+    background-color: var(--cardForeCol);
+    padding: 15px 25px 15px 10px;
+    border-radius: 2em;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.navThree {
+    padding: 5px;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+.navThree ul {
+    list-style: none;
+    gap: 8px;
+}
+
+.btn {
+    /* font-size: 16px; */
+    font-weight: bold;
+    color: black;
+    background-color: white;
+    padding: 15px 30px;
+    border-radius: 2em;
+    border: none;
+}
+
+.btnInstallApp {
+    padding: 15px 20px;
+    background: none;
+    /* color: white; */
+    border: none;
+}
+
+.btnSignup {
+    padding: 15px 20px;
+    background: none;
+    /* color: white; */
+    border: none;
+}
+
+.left {
+    width: 20vw;
+    height: 77vh;
+    background-color: var(--cardBgCol);
+    margin: 5px;
+    padding: 15px;
+    border-radius: 8px;
+    position: relative;
+    box-sizing: border-box;
+    overflow: auto;
+    display: flex;
+}
+
+.librarySongs {
+    margin: 10px 0px;
+    font-size: 10px;
+    height: calc(100% - 180px);
+    overflow: auto;
+}
+
+.librarySongsList {
+    display: flex;
+    gap: 25px;
+}
+
+.librarySongsList li {
+    list-style: none;
+    cursor: pointer;
+    border: 1.5px solid gray;
+    padding: 5px;
+    /* margin: 5px 0; */
+    width: 100%;
+    gap: 3px;
+}
+
+.librarySongsList * {
+    font-size: 12px;
+}
+
+
+
+
+
+
+.links {
+    position: absolute;
+    bottom: 0px;
+    /* min-height: 150px; */
+    /* margin-bottom: 5px; */
+    flex-direction: column;
+    padding: 10px 0px;
+    background-color: var(--cardBgCol);
+}
+
+.left ul {
+    flex-flow: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.left ul li {
+    /* font-weight: bold; */
+    list-style-type: none;
+    text-decoration-style: none;
+}
+
+.logo {
+    margin: 15px 30px;
+}
+
+
+.links ul * {
+    font-size: 12px;
+    text-decoration: none;
+    color: rgb(185, 185, 185);
+}
+
+.links>a {
+    font-size: 12px;
+    text-decoration: none;
+    color: white;
+}
+
+.links .lang {
+    font-size: 12px;
+    border: 1px solid gray;
+    border-radius: 4pc;
+    width: fit-content;
+    padding: 5px 15px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.center {
+    width: 60vw;
+    height: 77vh;
+    /* background-color: var(--cardBgCol); */
+    background-image: linear-gradient(to bottom, rgb(32, 32, 32), var(--cardBgCol), var(--cardBgCol));
+    margin: 5px;
+    /* padding: 15px; */
+    border-radius: 8px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.cardWrapper {
+    padding: 15px 25px;
+    height: 70vh;
+    overflow-y: auto;
+}
+
+.cardsContainer {
+    width: inherit;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* padding: 15px; */
+}
+
+.card {
+    width: 200px;
+    /* padding: 15px; */
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    position: relative;
+}
+
+.card * {
+    width: 200px;
+    margin-top: 8px;
+}
+
+.card img {
+    height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.card p {
+    font-size: 12px;
+    color: rgb(203, 203, 203);
+}
+
+.card .play {
+    position: absolute;
+    right: -65px;
+    top: 190px;
+    opacity: 0;
+    transition: ease 0.18s;
+}
+
+.card:hover {
+    .play {
+        right:-65px;
+        top: 140px;
+        opacity: 1;
+        transition: ease 0.18s;
+    }
+}
+
+
+
+
+
+
+
+
+.right {
+    width: 20vw;
+    height: 77vh;
+    background-color: var(--cardBgCol);
+    margin: 5px;
+    padding: 15px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.playbar {
+    height: 80px;
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+
+    display: grid;
+    /* justify-content: space-between; */
+    grid-template-columns: 3fr 3fr 3fr;
+    gap: 10px;
+    background-color: black;
+    box-sizing: border-box;
+    padding: 10px;
+
+}
+
+.playbar *{
+    box-sizing: border-box;
+}
+
+.playOne {
+    color: white;
+    display: flex;
+    /* align-items: center; */
+    padding-left: 15px;
+}
+
+.playOne .songInfo {
+    width: 22vw;
+    word-wrap:break-word;
+    text-overflow:ellipsis; /* dunno how to make it work well... */
+    margin: 2px 10px;
+}
+
+.playOne .songInfo :hover{
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.playOne .songInfo :last-child {
+    font-size: smaller;
+    color: rgb(190, 190, 190);
+}
+
+.playTwo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+#previous,
+#playpause,
+#next {
+    width: 30px;
+    cursor: pointer;
+}
+
+.seekbar {
+    width: 500px;
+    height: 4px;
+    background-color: gray;
+    border-radius: 3px;
+    position: relative;
+}
+
+.progressbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progressbar * {
+    color: rgb(190, 190, 190);
+    font-size: 12px;
+}
+
+.progressbar>span {
+    cursor: default;
+}
+
+.seekbar {
+    cursor: pointer;
+}
+
+.seekbar .progress {
+    width: 0%;
+    height: 4px;
+    background-color: white;
+    border-radius: 3px;
+    transition: width 0.5s;
+    cursor: pointer;
+}
+
+.circle {
+    cursor: pointer;
+    height: 12px;
+    width: 12px;
+    background-color: white;
+    border-radius: 100%;
+    position: relative;
+    bottom: 8px;
+    transition: left 0.5s;
+    /* left: 11%; */
+    display: none;
+}
+
+.seekbar:hover {
+    .progress {
+        background-color: var(--spotGreen);
+    }
+
+    .circle {
+        display: block;
+    }
+
+}
+
+.playThree{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.volWrapper{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#volume{
+    width: 120px;
+    height: 4px;
+    accent-color: white;
+    /* appearance: none; */
+    background: gray;
+    outline: none;
+    border-radius: 5px;
+    /* transition: all 0.5s; */
+}
+
+#volume:hover{
+    accent-color: var(--spotGreen);
+    /* background-color: gray; */
+}

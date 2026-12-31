@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .terminal {
+            color: rgb(2, 255, 7);
+            font-family: "Caesar Dressing", monospace;
+            font-size: 16px;
+            background-color: black;
+            margin: auto;
+            padding: 15px;
+            height: 500px;
+            width: 75vw;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Create a hacking simulator which has green background and it shows these messages with random delay of 1 to 7 seconds 
+    
+    Initializing Hacking...
+    Reading your Files...
+    Password files Detected...
+    Sending all passwords and personal files to server...
+    Cleaning up...
+
+    The three dots must blink so that it looks like a real terminal
+    -->
+
+    <div class="terminal">
+        <p>hacking init</p>
+    </div>
+
+    <script>
+        console.log('Here is the solution');
+
+        const dialogues = [
+            "Initializing Hacking",
+            "Reading your Files",
+            "Password files Detected",
+            "Sending all passwords and personal files to server",
+            "Cleaning up"
+        ];
+
+        const terminal = document.querySelector(".terminal")
+
+        const hacking = async (msg) => {
+            // min + random*(max-min+1)
+            let delay = 1 + Math.random() * 6
+
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(terminal.insertAdjacentHTML('beforeend', `<div>${msg}</div>`))
+                    console.log(delay);
+
+                }, delay * 1000);
+            })
+
+        }
+
+        const blinking = () => {
+            setInterval(() => {
+
+                const last = terminal.lastElementChild
+                if (terminal.lastElementChild.innerHTML.endsWith('. . . ')) {
+                    last.innerHTML = last.innerHTML.slice(0, last.innerHTML.length - 6)
+                }
+                else {
+                    last.innerHTML = last.innerHTML + '. '
+                }
+
+            }, 700);
+        }
+
+        async function main() {
+
+            for (const element of dialogues) {
+                await hacking(element)
+                blinking()
+            }
+        }
+
+        main()
+
+        // finally (╥﹏╥)
+
+
+
+        //my initial attempt [that failed to deliver]
+
+        // const dialogues = [
+        //     "Initializing Hacking",
+        //     "Reading your Files",
+        //     "Password files Detected",
+        //     "Sending all passwords and personal files to server",
+        //     "Cleaning up"
+        // ]
+
+        // let cmd = document.querySelector('.terminal')
+
+
+        // // async for (let i=0; i<=dialogues.length; i++){
+        // //     setTimeout(() => {
+        // //         await cmd.insertAdjacentHTML('beforeend', `<div>${dialogues[i]}</div>`)
+        // //         console.log(i);
+
+        // //         // console.log(dialogues[iter]);
+        // //     }, Math.floor(Math.random() * 8) * 1000);
+
+        // //     setInterval(() => {
+        // //         // cmd.lastChild.append(".")
+        // //     }, 1000);
+        // // }
+        // // clearTimeout(2)
+
+        // async function hacking(iterator) {
+
+        //     let r = Math.floor(Math.random() * 8) * 1000
+
+        //     await setTimeout(() => {
+        //         cmd.insertAdjacentHTML('beforeend', `<div>${dialogues[iterator]}</div>`)
+        //     }, r)
+
+        //     await console.log(r);
+
+        //     await new Promise(resolve => setTimeout(resolve, r))
+        //     cmd.insertAdjacentHTML('beforeend', `<div>${dialogues[iterator]}</div>`)
+        // }
+
+        // async function main() {
+        //     for (let i = 0; i < dialogues.length; i++) {
+        //         await hacking(i)
+        //     }
+        // }
+
+        // main()
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- Write a Java Script program to generate a
+    random number and store it in a
+    Variable. The program then takes an inputfrom the user to tell them whether the
+    quess was Covrect, greates or lesser than the original numver.
+    100 - (n of guesses) is the scoe of the wserThe broard is expected to terminate 
+    oncethe ninnee s glhored Numboe Ahrald between 1 - 100. -->
+
+    <script>
+        alert("Welcome to Guess the number game")
+        let num = Math.floor(1 + Math.random()*101)
+        let unum = prompt("Enter your guess")
+        let guess = 1
+        // console.log(num); //a lil cheating  • ᴗ < 
+        
+
+        while (unum != num) {
+            if (unum > num){
+                alert("Number too high")
+            }
+            else{
+                alert("Number too low")
+            }
+            guess++
+            unum = prompt("Enter your guess again")
+        }
+        alert(`Yaay, you've guessed the number in ${guess} tries!!`)
+        document.body.insertAdjacentHTML('beforeend', `yoooooooo the number was ${num}`)
+
+        function rdmColor(){
+            const val1 = Math.floor(0+Math.random()*256)
+            const val2 = Math.floor(0+Math.random()*256)
+            const val3 = Math.floor(0+Math.random()*256)
+            return `rgb(${val1}, ${val2}, ${val3})`
+        }
+        setInterval(() => {
+            document.querySelector('body').style.backgroundColor = rdmColor()
+            console.log("this woeks");
+            
+        }, 250);
+
+
+
+
+    </script>
+</body>
+
+</html>

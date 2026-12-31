@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback and promises inJS</title>
+</head>
+<body>
+
+    <div class="notes">
+        <p><b>Asynchronous nature</b> - JS has a async nature ie. if any part of code is requiring waiting, it'll postpone it, the rest of the script will execute and it'll execute at the end. eg. setIntertval setTimeout [even when it requires 0sec of wait]</p>
+        <p><b>callbacks</b> - when a function is passed inside a function (which may be inside another function and more), it is called a callback</p>
+
+        <p>when this is done, to a good volume, it creates something known as 'pyramid of doom' or 'callback hell'</p>
+        <p>to avoid this, we use <b>Promises</b>.</p>
+        <p><u>promises has two things</u> - resolve, reject (when a promise is being fulfilled and when it's not)</p>
+        <p>- and to work with promises, we use then(when resolved) and catch(when rejected)</p>
+
+        <p>- we have <b>`finally()`</b> that performs a cleanup after promise is resolved or rejected</p>
+        <br>
+
+        <p>resolve - A promise works successfully without any error</p>
+        <p>settle - A promise is finished, whether resolved or rejeted</p><br>
+
+        <p><b>promise chaining</b> - we can combine/pass multiple results in a `then` handler</p>
+        <p>- we can have multiple handlers (then, catch) for a single promise and they'll work independently</p>
+
+        <ol>
+            <caption>6 Promises methods</caption>
+            <li>Promise.all(promises) - wait for all the promises to run, if either is rejected, that'll be the result and everything else is ignored</li>
+            <li>Promise.allSettled(promises) - wait for all to settle and returns result</li>
+            <li>Promise.race(promises) - whichever settles first becomes the result</li>
+            <li>Promise.any(promises) - waits for first to resolve (no erro)</li>
+            <li>Promise.resolve(vlaue) - makes a resolved promise with given value</li>
+            <li>Promise.reject(error) - makes a resolved promise with given error</li>
+        </ol>
+    </div>
+    
+
+<script src="075-script.js"></script>
+</body>
+</html>

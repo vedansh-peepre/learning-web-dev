@@ -1,0 +1,120 @@
+<!--  You are developing a single-page application with a smooth scrolling effect. Implement a function named smoothScrollToTop that smoothly scrolls the window to the top when called. -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            font-size: 40px;
+            margin: 5px;
+            padding: 5px;
+        }
+
+        /* body{
+            position: absolute; */
+        /* } */
+        #scrollTop {
+            position: fixed;
+            z-index: 10;
+            ;
+            bottom: 0;
+            right: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="scrollTop">wanna fly?</button>
+    <p>
+        This is some sample text. <br>
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Temporibus dignissimos illo ad quis quam fugit
+        doloremque quasi nobis laborum, dolor aliquam facilis vero voluptatum adipisci obcaecati similique, distinctio
+        nam voluptate consectetur harum facere veniam. Saepe exercitationem perferendis maiores. Earum cupiditate minus
+        veritatis, explicabo omnis ducimus accusantium neque maiores debitis aspernatur, at reiciendis molestiae ullam,
+        enim iure inventore quis. Minus tempora vel assumenda placeat vitae aliquam quis quod excepturi enim esse,
+        exercitationem accusamus voluptates amet numquam ea asperiores provident corrupti voluptatem, recusandae
+        architecto, officia totam adipisci dolor id. Distinctio ab reiciendis eveniet modi necessitatibus pariatur
+        officia temporibus tempora et architecto? Ipsum expedita deleniti illum ipsa asperiores cumque vitae, explicabo
+        quidem doloremque inventore, omnis rerum adipisci ipsam natus, tempore aliquid facilis aperiam aut id
+        exercitationem. Odit corporis veniam ipsa cum molestiae, eius, eum, deleniti libero atque consequatur quis! Odit
+        facere cumque dignissimos neque exercitationem blanditiis omnis, perferendis ullam dicta voluptatum! Nostrum,
+        dolore aspernatur odio aut accusamus qui corrupti soluta tempora expedita earum provident voluptatem delectus
+        debitis. Numquam temporibus aliquam non nostrum. Molestias aliquid quidem quaerat iste labore cupiditate
+        pariatur nihil, tempora vel perspiciatis optio, iure incidunt enim assumenda numquam. Reiciendis, a vero
+        mollitia, exercitationem eveniet illo neque quod velit tempore sint totam officia ipsa voluptatibus sapiente,
+        similique labore voluptatem dolorum. Quasi quia facere doloribus nisi incidunt maxime perferendis illum cumque
+        amet. Accusamus quasi tempora atque officiis non? Impedit explicabo provident tempore neque eum tenetur saepe
+        est quos perspiciatis dolores similique unde deserunt reiciendis doloribus veritatis voluptatem magni, ipsa in
+        quis perferendis possimus, maxime quia qui reprehenderit? Inventore quisquam aspernatur enim maxime consequuntur
+        distinctio impedit dolore quod dolor vero dolores porro aliquam corporis unde laboriosam rem quo, soluta,
+        quaerat ipsum molestiae qui optio beatae! Aliquam magnam deleniti pariatur sunt voluptate facilis corporis
+        numquam eum error nemo dolorem, inventore incidunt odio laboriosam a quidem ea non consequatur harum perferendis
+        ipsam aperiam labore magni. Ab, reiciendis aliquid eveniet nesciunt ipsa quidem fugit obcaecati maiores
+        blanditiis soluta quia voluptates suscipit voluptate illo nisi mollitia pariatur, expedita at excepturi illum
+        atque facere? Aut expedita voluptas eos magni quidem blanditiis voluptatibus quam quia ipsa? Excepturi maxime
+        enim nostrum, labore expedita cupiditate ipsam beatae, possimus vero dolorem omnis rerum aspernatur asperiores
+        dolor temporibus, et necessitatibus provident nisi harum atque? A placeat nobis nihil repellat cumque hic veniam
+        saepe expedita repellendus impedit dolorem beatae minus necessitatibus tempora nisi modi quas, ea vitae!
+        Perspiciatis tempore repudiandae impedit. Doloribus ipsum explicabo dolores voluptas dignissimos magnam nobis
+        ipsam laboriosam asperiores eligendi enim exercitationem tempora obcaecati mollitia neque quod architecto,
+        tenetur nihil dolorem. Cum praesentium in maiores velit vel obcaecati autem iste corporis reiciendis accusamus
+        ratione recusandae, quas dicta, soluta deserunt, modi culpa? Voluptas quibusdam exercitationem praesentium porro
+        nemo nulla aperiam numquam ut autem molestias maxime architecto alias sed, unde aut dolores! Nisi odio dolor
+        expedita numquam, eos deserunt rem, soluta deleniti commodi corporis rerum animi? Quos nam maiores vitae impedit
+        recusandae perferendis earum! Laudantium commodi maiores voluptatibus tenetur asperiores ullam sequi atque ea
+        harum. Alias dignissimos, tempora officiis optio ex saepe corrupti modi iste itaque ipsam maiores magnam sunt
+        quisquam doloremque obcaecati magni earum, aspernatur a nisi, possimus delectus! Delectus ex cumque nulla
+        consequuntur possimus provident sequi! Perspiciatis est assumenda odio aut excepturi dicta veniam repudiandae
+        esse sapiente at! Laboriosam asperiores et fugit beatae, odio ducimus tenetur vel nihil magnam explicabo, esse
+        recusandae quis enim autem debitis sed, harum quas aut voluptate nobis assumenda omnis perspiciatis animi.
+        Consectetur ut in quis ratione, sit corrupti accusamus, consequatur at nam quam soluta, fugit repudiandae. Alias
+        nobis praesentium explicabo quos fugit dolorum cumque ipsa reiciendis nostrum eligendi doloremque ullam saepe
+        quia enim nam inventore consequatur nihil quam a, porro harum error necessitatibus unde eum! Tenetur labore
+        suscipit modi sapiente optio nihil harum aliquid ipsa quo nobis, accusantium iste quos, laborum possimus saepe
+        officia nisi sequi illo at eos iure. Officiis, saepe? Minus, accusamus neque libero consectetur exercitationem
+        odio. Doloremque modi tempore magni consequuntur ipsam nemo quaerat, iste libero sed sunt fugit expedita esse
+        facere dolore laboriosam suscipit impedit asperiores assumenda commodi mollitia rem laborum unde dolores! Optio
+        recusandae odit similique iste, libero nobis saepe laudantium voluptatum cum ut reprehenderit adipisci itaque
+        sapiente ullam quam. Laborum odio provident harum suscipit molestias voluptates amet dolore enim temporibus.
+        Eaque, enim natus dignissimos voluptate unde expedita nostrum ab debitis, asperiores rerum perspiciatis! Rem
+        delectus suscipit repellat asperiores, mollitia laudantium adipisci ut molestiae expedita modi veritatis nihil
+        sit eius fuga, maxime deserunt fugiat in minus facilis recusandae. Eius, qui! Ipsa tenetur ullam dolorum
+        mollitia id nulla placeat blanditiis repellat tempora voluptas eligendi laboriosam quae sint odio eos, eius
+        dicta sapiente qui eaque quod molestias porro sunt quos. In, eveniet esse sit nihil repellendus, hic ratione
+        beatae fuga error ab, autem molestiae facere nam voluptatem! Mollitia omnis non voluptatum, vel animi molestias
+        ipsam vero fugiat inventore modi labore ad quam sed est autem eaque magnam eius totam quasi doloribus
+        exercitationem quis accusantium cupiditate! Quod eos iusto voluptatem eaque labore hic explicabo minima tempore
+        illum nesciunt deleniti aut incidunt modi, natus ipsam asperiores? Odio suscipit similique libero unde odit, quo
+        nesciunt illo, beatae sit exercitationem velit numquam facilis minima quis esse nisi. Dolor aperiam quos esse
+        quasi odit nemo dolorem. Assumenda ipsa fugiat reiciendis commodi delectus necessitatibus ut tempore nemo
+        sapiente iste, laudantium eos nisi rerum quam natus? Consectetur corrupti dolores ab vel rem ducimus! Id
+        aspernatur, numquam voluptate commodi modi voluptatibus a excepturi, quod ea odio ratione atque incidunt omnis.
+        Dolorum, dignissimos.
+    </p>
+
+    <script>
+        let scrollTop = document.getElementById("scrollTop")
+        scrollTop.style.display = 'None'
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 130) {
+                scrollTop.style.display = 'block'
+            } else {    scrollTop.style.display = 'None' }
+        })
+
+        scrollTop.onclick = () => {
+            scrollTop.textContent = '⌯✈︎'
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            })
+        }
+
+    </script>
+</body>
+
+</html>

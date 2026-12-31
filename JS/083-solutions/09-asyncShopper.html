@@ -1,0 +1,36 @@
+<!-- Imagine you are building an online shopping application. Write an asynchronous function called placeOrder that simulates placing an order and returns a promise. The promise should resolve with an order confirmation message after a random delay. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <button id="place">place order</button>
+    <div id="confirmationWindow"></div>
+    
+    <script>
+        console.log('works');
+        
+        let place = document.getElementById("place")
+        let confWin = document.getElementById("confirmationWindow")
+
+        const placeOrder = async () => {
+            confWin.textContent = "processing..."
+            return new Promise((resolve, reject) => {
+                let delay = Math.ceil(Math.random() * 10) // random delay till 10sec
+                setTimeout(() => {
+                    confWin.textContent = "order confirmed!"
+                }, delay*1000);
+            })
+        }
+        
+        place.onclick = () =>{
+            placeOrder()
+        }
+        
+    </script>
+</body>
+</html>

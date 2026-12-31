@@ -1,0 +1,83 @@
+<!-- You are developing a user authentication system, and you need to manage user authentication tokens. Implement a function named setAuthToken that takes an authentication token and sets it in localStorage with an expiration time. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 10px auto;
+            padding: 10px;
+            width: 70%;
+            text-align: center;
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="status">dafg</div>
+    <button id="setAuth">login baby</button>
+    
+    <script>
+        let status = document.querySelector(".status")
+
+        // i had to lookup the solution for the expiration thing
+        // one way to solve it is to check if the time between when it was authorized and current time is more than the desired period
+        // if so, remove that token and generate a new one on usercommand
+
+        // expiration
+        var currentTime = new Date().getTime()
+        var duration = 1000 * 60 * 1 * 1 // 1 minute
+
+        function statusMsg(flag){
+            if (flag){
+
+                status.textContent = 'authorized'
+                status.style.backgroundColor = 'lightgreen'
+            }
+            else{
+
+                status.textContent = 'expired'
+                status.style.backgroundColor = 'coral'
+            }
+        }
+
+        try {
+            var authTime = localStorage.getItem("authorized").slice(9,)
+
+            if (currentTime - authTime > duration){
+                localStorage.removeItem("authorized")
+            }
+
+            statusMsg(true)
+            
+        } catch (error) {
+            console.log('expired');
+            statusMsg(false)
+            // status.textContent = 'expired'
+            // status.style.backgroundColor = 'coral'
+        }
+
+        
+        authBtn = document.getElementById("setAuth")
+        authBtn.onclick = () =>{
+            let token = Math.ceil(Math.random() * 100000000) // an 8-digit token
+            let authTime = new Date().getTime()
+            
+            localStorage.setItem("authorized", [token, authTime])
+            console.log('done');
+            statusMsg(true)
+            
+        }
+
+
+
+
+        
+        
+    </script>
+</body>
+</html>
